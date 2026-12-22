@@ -6,6 +6,12 @@ elif [ "$(basename "$PWD")" != "devops-pg7" ]; then
   [ -d devops-pg7 ] || git clone https://github.com/Pranav-Hathwar/devops-pg7.git
   cd devops-pg7
 fi
+command -v minikube >/dev/null || {
+  curl -Lo /tmp/minikube-linux-amd64 https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64
+  sudo install /tmp/minikube-linux-amd64 /usr/local/bin/minikube
+  rm -f /tmp/minikube-linux-amd64
+}
+minikube version
 k() { minikube kubectl -- "$@"; }
 minikube status >/dev/null 2>&1 || minikube start --driver=docker
 minikube status
