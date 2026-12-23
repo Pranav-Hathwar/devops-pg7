@@ -13,13 +13,11 @@ minikube kubectl -- apply -f nginx-deployment.yaml
 minikube kubectl -- get deployments
 minikube kubectl -- get pods
 
-minikube kubectl -- expose deployment nginx-deployment \
-  --type=NodePort \
-  --port=80
+minikube kubectl -- apply -f nginx-service.yaml
 
 minikube kubectl -- get services
 
-minikube service nginx-deployment
+minikube service nginx-service
 
 minikube kubectl -- delete pods --all
 minikube kubectl -- delete svc --all
